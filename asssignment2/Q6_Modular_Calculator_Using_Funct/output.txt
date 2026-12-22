@@ -1,0 +1,25 @@
+$ gcc -Wall calculator.c -o calculator
+
+$ printf '12 + 8\n' | ./calculator
+Name: Ayush Raj | Reg No: 24E118A41
+Enter expression (num1 operator num2): Result = 20.00
+
+$ printf '12 - 8\n' | ./calculator
+Name: Ayush Raj | Reg No: 24E118A41
+Enter expression (num1 operator num2): Result = 4.00
+
+$ printf '12 * 8\n' | ./calculator
+Name: Ayush Raj | Reg No: 24E118A41
+Enter expression (num1 operator num2): Result = 96.00
+
+$ printf '12 / 8\n' | ./calculator
+Name: Ayush Raj | Reg No: 24E118A41
+Enter expression (num1 operator num2): Result = 1.50
+
+$ printf '12 / 0\n' | ./calculator
+Name: Ayush Raj | Reg No: 24E118A41
+Enter expression (num1 operator num2): Error: Division by zero is not allowed.
+
+$ printf '12 %% 8\n' | ./calculator
+Name: Ayush Raj | Reg No: 24E118A41
+Enter expression (num1 operator num2): Invalid operator '%'.

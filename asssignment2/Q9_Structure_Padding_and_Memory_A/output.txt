@@ -1,0 +1,15 @@
+$ gcc -Wall padding.c -o padding
+
+$ ./padding
+Name: Ayush Raj | Reg No: 24E118A41
+
+Structure   sizeof   sum-of-members
+A (c,i,d)   12       6
+B (i,c,d)   8        6
+C (c,d,i)   24       13
+D (d,i,c)   16       13
+E packed    6        6
+
+Offsets in struct A: c=0 i=4 d=8
+Offsets in struct B: i=0 c=4 d=5
+Offsets in struct C: c=0 d=8 i=16

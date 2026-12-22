@@ -1,0 +1,10 @@
+$ gcc -Wall dynamic_readings.c -o dynamic_readings
+
+$ printf '5\n12 45 7 33 21\n' | ./dynamic_readings
+Name: Ayush Raj | Reg No: 24E118A41
+How many readings? Enter 5 readings: Sum = 118, Average = 23.60, Min = 7, Max = 45
+Memory released successfully.
+
+$ printf '0\n' | ./dynamic_readings
+Name: Ayush Raj | Reg No: 24E118A41
+How many readings? Invalid number of readings.

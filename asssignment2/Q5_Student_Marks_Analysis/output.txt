@@ -1,0 +1,33 @@
+$ gcc -Wall -Wextra marks.c -o marks
+
+$ printf '5\n78 85 92 67 88\n' | ./marks
+Name: Ayush Raj | Reg No: 24E118A41
+Enter number of subjects (1-10): Enter marks for subject 1 (0-100): Enter marks for subject 2 (0-100): Enter marks for subject 3 (0-100): Enter marks for subject 4 (0-100): Enter marks for subject 5 (0-100): 
+Total   = 410
+Average = 82.00
+Highest = 92
+Lowest  = 67
+
+$ printf '3\n50 50 50\n' | ./marks
+Name: Ayush Raj | Reg No: 24E118A41
+Enter number of subjects (1-10): Enter marks for subject 1 (0-100): Enter marks for subject 2 (0-100): Enter marks for subject 3 (0-100): 
+Total   = 150
+Average = 50.00
+Highest = 50
+Lowest  = 50
+
+$ printf '2\n0 100\n' | ./marks
+Name: Ayush Raj | Reg No: 24E118A41
+Enter number of subjects (1-10): Enter marks for subject 1 (0-100): Enter marks for subject 2 (0-100): 
+Total   = 100
+Average = 50.00
+Highest = 100
+Lowest  = 0
+
+$ printf '3\n40 150 60\n' | ./marks
+Name: Ayush Raj | Reg No: 24E118A41
+Enter number of subjects (1-10): Enter marks for subject 1 (0-100): Enter marks for subject 2 (0-100): Invalid marks entered!
+
+$ printf '0\n' | ./marks
+Name: Ayush Raj | Reg No: 24E118A41
+Enter number of subjects (1-10): Invalid number of subjects.

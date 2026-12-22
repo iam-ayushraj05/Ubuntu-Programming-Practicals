@@ -1,0 +1,13 @@
+#!/bin/bash
+if [ $# -ne 1 ]
+then
+    echo "Usage: nvwc filename"
+    exit 1
+fi
+if [ ! -f "$1" ]
+then
+    echo "File does not exist."
+    exit 1
+fi
+echo "filename linecount wordcount charcount"
+wc -l -w -c "$1"

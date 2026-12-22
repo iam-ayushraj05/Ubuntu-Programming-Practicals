@@ -1,0 +1,7 @@
+#!/bin/bash
+echo "Login Name       : $USER"
+echo "UNIX System      : $(uname -s)"
+echo "Shell            : $SHELL"
+echo "Current Directory: $(pwd)"
+echo "Files in Current Directory:"
+ls

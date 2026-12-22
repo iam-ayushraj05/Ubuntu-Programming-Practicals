@@ -1,0 +1,5 @@
+#!/bin/bash
+echo "Total number of arguments: $#"
+echo "All arguments: $@"
+echo "4th argument: $4"
+echo "10th argument: ${10}"

@@ -1,0 +1,15 @@
+$ gcc -Wall salary.c -o salary
+
+$ ./salary
+Name: Ayush Raj | Reg No: 24E118A41
+Initial salaries: s1 = 30000.00, s2 = 45000.00
+
+Calling raise_by_value(s1):
+  Inside raise_by_value  : salary = 33000.00
+  After call, s1 = 30000.00  (unchanged)
+
+Calling raise_by_pointer(&s1):
+  Inside raise_by_pointer: salary = 33000.00
+  After call, s1 = 33000.00  (modified)
+
+After swap_salaries(&s1, &s2): s1 = 45000.00, s2 = 33000.00

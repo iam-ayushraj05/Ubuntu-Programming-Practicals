@@ -1,0 +1,23 @@
+$ make
+gcc -Wall -Wextra -g -c main.c
+gcc -Wall -Wextra -g -c math.c
+gcc -Wall -Wextra -g -o calc_app main.o math.o
+Build finished by Ayush Raj (24E118A41)
+
+$ ./calc_app
+Name: Ayush Raj | Reg No: 24E118A41
+add(12, 8)      = 20
+multiply(6, 7)  = 42
+factorial(5)    = 120
+
+$ make
+make: Nothing to be done for 'all'.
+
+$ make clean
+rm -f main.o math.o calc_app
+
+$ ls
+Makefile
+main.c
+math.c
+math.h

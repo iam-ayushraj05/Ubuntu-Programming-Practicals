@@ -1,0 +1,10 @@
+========== LOG SUMMARY REPORT ==========
+Log file        : sample.log
+Total lines     : 11
+ERROR messages  : 6
+WARNING messages: 2
+--- Recurring errors (count  message) ---
+      3 Database connection failed
+      2 Timeout while calling payment service
+      1 File not found: config.yaml
+Error entries saved in: errors_extracted.txt

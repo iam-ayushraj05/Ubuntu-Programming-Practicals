@@ -1,0 +1,9 @@
+$ gcc -Wall sensor.c -o sensor
+
+$ ./sensor
+Name: Ayush Raj | Reg No: 24E118A41
+Readings (via *(readings + i)): 42 17 88 5 63 29 71 54 12 90 
+Sum     = 471
+Average = 47.10
+Minimum = 5
+Maximum = 90

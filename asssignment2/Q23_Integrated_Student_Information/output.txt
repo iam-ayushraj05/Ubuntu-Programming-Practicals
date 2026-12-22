@@ -1,0 +1,64 @@
+$ chmod +x run_tests.sh
+
+$ bash -n run_tests.sh && echo 'Syntax OK'
+Syntax OK
+
+$ make
+gcc -Wall -Wextra -g -c main.c
+gcc -Wall -Wextra -g -c student.c
+gcc -Wall -Wextra -g -o sis main.o student.o
+
+$ ./run_tests.sh
+Name: Ayush Raj | Reg No: 24E118A41
+gcc -Wall -Wextra -g -c main.c
+gcc -Wall -Wextra -g -c student.c
+gcc -Wall -Wextra -g -o sis main.o student.o
+PASS: records inserted
+PASS: database grew automatically (realloc)
+PASS: duplicate roll number rejected
+PASS: search finds existing record
+PASS: report generated
+PASS: report.txt created
+-----------------------------------
+Tests passed: 6   Tests failed: 0
+---------- report.txt ----------
+STUDENT REPORT (prepared by Ayush Raj, 24E118A41)
+Total students : 3
+Average marks  : 83.83
+Highest        : Mina (91.0)
+Lowest         : Ravi (72.0)
+
+$ make debug 2>&1 | head -30
+gdb -q -batch -ex "break db_add" -ex "run < test_input.txt" -ex "bt" -ex "info args" -ex "continue" ./sis
+Breakpoint 1 at 0x1609: file student.c, line 25.
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <https://debuginfod.ubuntu.com>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Breakpoint 1, db_add (db=0x7fffffffdbf0, roll=101, name=0x7fffffffdc00 "Ayush", marks=88.5) at student.c:25
+25	    if (marks < 0 || marks > 100) { printf("Invalid marks.\n"); return 0; }
+#0  db_add (db=0x7fffffffdbf0, roll=101, name=0x7fffffffdc00 "Ayush", marks=88.5) at student.c:25
+#1  0x00005555555553da in main () at main.c:20
+db = 0x7fffffffdbf0
+roll = 101
+name = 0x7fffffffdc00 "Ayush"
+marks = 88.5
+
+Breakpoint 1, db_add (db=0x7fffffffdbf0, roll=102, name=0x7fffffffdc00 "Ravi", marks=72) at student.c:25
+25	    if (marks < 0 || marks > 100) { printf("Invalid marks.\n"); return 0; }
+
+$ make clean
+rm -f main.o student.o sis report.txt test_output.txt
+
+$ ls
+Makefile
+main.c
+run_tests.sh
+student.c
+student.h
+test_input.txt

@@ -1,0 +1,8 @@
+$ gcc -Wall square.c -o square
+
+$ ./square
+Name: Ayush Raj | Reg No: 24E118A41
+In main(): num = 5 (address of num = 0x7ffcdab6fcf0)
+Inside square(): x = 5  (address of x      = 0x7ffcdab6fccc)
+Inside square(): result = 25 (address of result = 0x7ffcdab6fcd4)
+In main(): square(5) = 25

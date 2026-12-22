@@ -1,0 +1,37 @@
+$ chmod +x log_analyzer.sh
+
+$ ./log_analyzer.sh sample.log
+Name: Ayush Raj | Reg No: 24E118A41
+========== LOG SUMMARY REPORT ==========
+Log file        : sample.log
+Total lines     : 11
+ERROR messages  : 6
+WARNING messages: 2
+--- Recurring errors (count  message) ---
+      3 Database connection failed
+      2 Timeout while calling payment service
+      1 File not found: config.yaml
+Error entries saved in: errors_extracted.txt
+
+$ cat errors_extracted.txt
+2026-12-01 10:16:01 ERROR Database connection failed
+2026-12-01 10:18:12 ERROR Timeout while calling payment service
+2026-12-01 10:19:30 ERROR Database connection failed
+2026-12-01 10:21:44 ERROR Database connection failed
+2026-12-01 10:23:59 ERROR File not found: config.yaml
+2026-12-01 10:24:30 ERROR Timeout while calling payment service
+
+$ ./log_analyzer.sh nofile.log; echo "Exit status: $?"
+Name: Ayush Raj | Reg No: 24E118A41
+ERROR: 'nofile.log' is not a file / does not exist.
+Exit status: 2
+
+$ ./log_analyzer.sh; echo "Exit status: $?"
+Name: Ayush Raj | Reg No: 24E118A41
+Usage: ./log_analyzer.sh <logfile>
+Exit status: 1
+
+$ touch empty.log; ./log_analyzer.sh empty.log; echo "Exit status: $?"
+Name: Ayush Raj | Reg No: 24E118A41
+ERROR: 'empty.log' is empty.
+Exit status: 4

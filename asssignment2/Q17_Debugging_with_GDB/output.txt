@@ -1,0 +1,25 @@
+$ gcc -g -O0 gdbdemo.c -o gdbdemo
+
+$ gdb -q -batch -ex 'break add' -ex 'run' -ex 'info args' -ex 'step' -ex 'info locals' -ex 'print sum' -ex 'bt' -ex 'continue' ./gdbdemo 2>&1
+Breakpoint 1 at 0x1177: file gdbdemo.c, line 6.
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <https://debuginfod.ubuntu.com>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Breakpoint 1, add (a=10, b=20) at gdbdemo.c:6
+6	    int sum = a + b;
+a = 10
+b = 20
+7	    return sum;
+sum = 30
+$1 = 30
+#0  add (a=10, b=20) at gdbdemo.c:7
+#1  0x00005555555551bf in main () at gdbdemo.c:14
+Name: Ayush Raj | Reg No: 24E118A41
+Sum = 30
+[Inferior 1 (process 7942) exited normally]

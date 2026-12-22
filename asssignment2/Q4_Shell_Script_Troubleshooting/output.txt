@@ -1,0 +1,50 @@
+$ chmod +x broken.sh debug_demo.sh
+
+$ bash -n broken.sh; echo "Syntax check exit status: $?"
+broken.sh: line 8: syntax error: unexpected end of file from `if' command on line 5
+Syntax check exit status: 2
+
+$ bash -n debug_demo.sh; echo "Syntax check exit status: $?"
+Syntax check exit status: 0
+
+$ bash -x debug_demo.sh 2>&1 | head -30
++ echo 'Name: Ayush Raj | Reg No: 24E118A41'
+Name: Ayush Raj | Reg No: 24E118A41
++ trap 'echo "TRAP: a command failed near line $LINENO"' ERR
++ echo 'Step 1: copying a file that does not exist (will fail)'
+Step 1: copying a file that does not exist (will fail)
++ cp missing_file.txt /tmp/
+cp: cannot stat 'missing_file.txt': No such file or directory
+++ echo 'TRAP: a command failed near line 7'
+TRAP: a command failed near line 7
++ echo 'Exit status of cp = 1'
+Exit status of cp = 1
++ echo 'Step 2: handling the failure properly'
+Step 2: handling the failure properly
++ cp missing_file.txt /tmp/
++ echo 'Handled: file missing, creating it now'
+Handled: file missing, creating it now
++ touch missing_file.txt
++ cp missing_file.txt /tmp/
++ echo 'Copy succeeded after fix'
+Copy succeeded after fix
++ rm -f missing_file.txt /tmp/missing_file.txt
++ echo 'Script completed'
+Script completed
++ exit 0
+
+$ ./debug_demo.sh; echo "Final exit status: $?"
+Name: Ayush Raj | Reg No: 24E118A41
+Step 1: copying a file that does not exist (will fail)
+cp: cannot stat 'missing_file.txt': No such file or directory
+TRAP: a command failed near line 7
+Exit status of cp = 1
+Step 2: handling the failure properly
+Handled: file missing, creating it now
+Copy succeeded after fix
+Script completed
+Final exit status: 0
+
+$ bash -c 'set -e; echo before; false; echo not_reached'; echo "Exit status with set -e: $?"
+before
+Exit status with set -e: 1

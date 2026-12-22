@@ -1,0 +1,29 @@
+$ chmod +x sysmon.sh
+
+$ ./sysmon.sh
+========== SYSTEM RESOURCE REPORT ==========
+Name: Ayush Raj | Reg No: 24E118A41
+Username   : Imlearner
+Hostname   : Ubuntu26
+Date & Time: 03-12-2026 11:14:25
+
+---------- Memory Usage ----------
+               total        used        free      shared  buff/cache   available
+Mem:           3.3Gi       2.0Gi       253Mi       116Mi       1.4Gi       1.3Gi
+Swap:             0B          0B          0B
+
+---------- Disk Utilization ----------
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           680M  2.2M  678M   1% /run
+/dev/sda2        25G  7.0G   17G  30% /
+tmpfs           1.7G  4.0K  1.7G   1% /dev/shm
+none            1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+tmpfs           1.7G  8.0K  1.7G   1% /tmp
+none            1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+tmpfs           340M  4.1M  336M   2% /run/user/1000
+/dev/sr0         59M   59M     0 100% /run/media/Imlearner/VBox_GAs_7.1.8
+
+Report saved in file: system_report_20261203_111425.txt
+
+$ ls -l system_report_*.txt
+-rw-rw-r-- 1 Imlearner Imlearner 951 Dec  3 11:14 system_report_20261203_111425.txt

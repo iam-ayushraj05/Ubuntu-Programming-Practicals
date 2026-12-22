@@ -1,0 +1,14 @@
+#!/bin/bash
+echo "Enter first number:"
+read a
+echo "Enter second number:"
+read b
+echo "Addition       : $(awk -v a="$a" -v b="$b" 'BEGIN {printf "%.2f", a+b}')"
+echo "Subtraction    : $(awk -v a="$a" -v b="$b" 'BEGIN {printf "%.2f", a-b}')"
+echo "Multiplication : $(awk -v a="$a" -v b="$b" 'BEGIN {printf "%.2f", a*b}')"
+if awk -v b="$b" 'BEGIN {exit !(b != 0)}'
+then
+    echo "Division       : $(awk -v a="$a" -v b="$b" 'BEGIN {printf "%.2f", a/b}')"
+else
+    echo "Division       : Cannot divide by zero"
+fi

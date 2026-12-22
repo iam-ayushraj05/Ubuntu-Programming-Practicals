@@ -1,0 +1,19 @@
+#!/bin/bash
+if [ $# -ne 3 ]
+then
+    echo "Usage: small3 number1 number2 number3"
+    exit 1
+fi
+a=$1
+b=$2
+c=$3
+small=$a
+if [ "$b" -lt "$small" ]
+then
+    small=$b
+fi
+if [ "$c" -lt "$small" ]
+then
+    small=$c
+fi
+echo "Smallest number: $small"

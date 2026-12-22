@@ -1,0 +1,32 @@
+$ gcc name.c
+
+$ ls a.out
+a.out
+
+$ gcc name.c -o name_prog
+
+$ gcc name.c -o ayush_raj
+
+$ gcc -Wall name.c -o reg_24E118A41
+
+$ ./a.out
+Name        : Ayush Raj
+Roll/Reg No : 24E118A41
+
+$ ./name_prog
+Name        : Ayush Raj
+Roll/Reg No : 24E118A41
+
+$ ./ayush_raj
+Name        : Ayush Raj
+Roll/Reg No : 24E118A41
+
+$ ./reg_24E118A41
+Name        : Ayush Raj
+Roll/Reg No : 24E118A41
+
+$ ls -l a.out name_prog ayush_raj reg_24E118A41
+-rwxrwxr-x 1 Imlearner Imlearner 15952 Dec  3 11:14 a.out
+-rwxrwxr-x 1 Imlearner Imlearner 15952 Dec  3 11:14 ayush_raj
+-rwxrwxr-x 1 Imlearner Imlearner 15952 Dec  3 11:14 name_prog
+-rwxrwxr-x 1 Imlearner Imlearner 15952 Dec  3 11:14 reg_24E118A41

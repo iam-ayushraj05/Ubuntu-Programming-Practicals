@@ -1,0 +1,25 @@
+$ mkdir -p academic_docs
+
+$ echo 'Syllabus 2026' > academic_docs/syllabus.txt
+
+$ echo 'Marks sheet' > academic_docs/marks.txt
+
+$ chmod +x backup.sh
+
+$ ./backup.sh academic_docs ./backups; echo "Exit status: $?"
+Name: Ayush Raj | Reg No: 24E118A41
+SUCCESS: Backup verified -> ./backups/backup_academic_docs_20261203_111425
+Exit status: 0
+
+$ ./backup.sh missing_dir ./backups; echo "Exit status: $?"
+Name: Ayush Raj | Reg No: 24E118A41
+ERROR: Source directory 'missing_dir' does not exist.
+Exit status: 2
+
+$ ./backup.sh; echo "Exit status: $?"
+Name: Ayush Raj | Reg No: 24E118A41
+Usage: ./backup.sh <source_dir> [backup_dir]
+Exit status: 1
+
+$ ls backups
+backup_academic_docs_20261203_111425

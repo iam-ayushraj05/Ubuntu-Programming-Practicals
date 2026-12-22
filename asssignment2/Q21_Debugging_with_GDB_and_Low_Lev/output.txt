@@ -1,0 +1,33 @@
+$ gcc -g -O0 buggy.c -o buggy
+
+$ ./buggy
+Name: Ayush Raj | Reg No: 24E118A41
+Total   = 105
+Average = 26.00   (expected 26.25)
+
+$ gdb -q -batch -ex 'break average' -ex 'run' -ex 'info args' -ex 'print total / count' -ex 'print (float)total / count' -ex 'next' -ex 'print avg' ./buggy 2>&1
+Breakpoint 1 at 0x1197: file buggy.c, line 6.
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <https://debuginfod.ubuntu.com>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Breakpoint 1, average (total=105, count=4) at buggy.c:6
+6	    float avg = total / count;          /* BUG: integer division */
+total = 105
+count = 4
+$1 = 26
+$2 = 26.25
+7	    return avg;
+$3 = 26
+
+$ gcc -Wall -g fixed.c fastadd.s -o fixed
+
+$ ./fixed
+Name: Ayush Raj | Reg No: 24E118A41
+Total   = 105
+Average = 26.25   (expected 26.25)

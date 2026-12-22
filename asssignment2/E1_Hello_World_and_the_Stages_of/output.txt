@@ -1,0 +1,25 @@
+$ gcc -E hello.c -o hello.i
+
+$ wc -l hello.i
+847 hello.i
+
+$ gcc -S hello.i -o hello.s
+
+$ gcc -c hello.s -o hello.o
+
+$ gcc hello.o -o hello
+
+$ file hello.o hello
+hello.o: ELF 64-bit LSB relocatable, x86-64, version 1 (SYSV), not stripped
+hello:   ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=ff437a18830f5b06c74c92d2f032e6242a2ff85f, for GNU/Linux 3.2.0, not stripped
+
+$ ls -l hello*
+-rwxrwxr-x 1 Imlearner Imlearner 15952 Dec  3 11:14 hello
+-rw-rw-r-- 1 Imlearner Imlearner   188 Dec  3 11:14 hello.c
+-rw-rw-r-- 1 Imlearner Imlearner 21493 Dec  3 11:14 hello.i
+-rw-rw-r-- 1 Imlearner Imlearner  1600 Dec  3 11:14 hello.o
+-rw-rw-r-- 1 Imlearner Imlearner   779 Dec  3 11:14 hello.s
+
+$ ./hello
+Name: Ayush Raj | Reg No: 24E118A41
+Hello, World!

@@ -1,0 +1,28 @@
+$ gcc -Wall -fPIC -c sharedutils.c -o sharedutils.o
+
+$ gcc -shared -o libsharedutils.so sharedutils.o
+
+$ gcc -Wall app.c -L. -lsharedutils -o app_noRpath
+
+$ ./app_noRpath
+./app_noRpath: error while loading shared libraries: libsharedutils.so: cannot open shared object file: No such file or directory
+
+$ ldd app_noRpath | grep sharedutils
+	libsharedutils.so => not found
+
+$ LD_LIBRARY_PATH=. ./app_noRpath
+Name: Ayush Raj | Reg No: 24E118A41
+is_prime(29)   = 1
+max_of(14, 52) = 52
+reversed name  = jaRhsuyA
+
+$ gcc -Wall app.c -L. -lsharedutils -Wl,-rpath,'$ORIGIN' -o app_rpath
+
+$ ldd app_rpath | grep sharedutils
+	libsharedutils.so => /home/Imlearner/SPU_Lab2_Ayush_Raj/Q20_Shared_Utility_Library_and_Run/libsharedutils.so (0x000079ec83080000)
+
+$ ./app_rpath
+Name: Ayush Raj | Reg No: 24E118A41
+is_prime(29)   = 1
+max_of(14, 52) = 52
+reversed name  = jaRhsuyA

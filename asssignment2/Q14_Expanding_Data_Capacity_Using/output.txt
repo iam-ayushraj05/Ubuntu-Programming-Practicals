@@ -1,0 +1,14 @@
+$ gcc -Wall resize.c -o resize
+
+$ printf '1 Ayush\n2 Rahul\n3 Priya\n4 Neha\n5 Kiran\n0\n' | ./resize
+Name: Ayush Raj | Reg No: 24E118A41
+Initial capacity = 2
+Enter roll and name (roll 0 to stop): Enter roll and name (roll 0 to stop): Enter roll and name (roll 0 to stop):   -> Capacity increased to 4 (old data preserved)
+Enter roll and name (roll 0 to stop): Enter roll and name (roll 0 to stop):   -> Capacity increased to 8 (old data preserved)
+Enter roll and name (roll 0 to stop): 
+Stored 5 records (capacity 8):
+1  Ayush
+2  Rahul
+3  Priya
+4  Neha
+5  Kiran

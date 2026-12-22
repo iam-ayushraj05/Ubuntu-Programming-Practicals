@@ -1,0 +1,21 @@
+$ gcc -c add.s -o add.o
+
+$ objdump -d add.o
+
+add.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <add_asm>:
+   0:	89 f8                	mov    %edi,%eax
+   2:	01 f0                	add    %esi,%eax
+   4:	c3                   	ret
+
+$ gcc -Wall main.c add.o -o addprog
+
+$ ./addprog
+Name: Ayush Raj | Reg No: 24E118A41
+add_asm(25, 17) = 42
+C  result       = 42
+Verification    : PASSED (results match)

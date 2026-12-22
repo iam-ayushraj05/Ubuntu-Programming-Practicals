@@ -1,0 +1,24 @@
+$ gcc -Wall nested.c -o nested
+
+$ printf '102\n' | ./nested
+Name: Ayush Raj | Reg No: 24E118A41
+
+All student records:
+Roll: 101 | Name: Ayush Raj    | DOB: 15/08/2005 | Marks: 88.5
+Roll: 102 | Name: Ravi Kumar   | DOB: 02/03/2004 | Marks: 76.0
+Roll: 103 | Name: Meena Das    | DOB: 27/11/2005 | Marks: 91.0
+Roll: 104 | Name: Sita Nayak   | DOB: 09/01/2004 | Marks: 67.5
+
+Enter roll number to search: Record found:
+Roll: 102 | Name: Ravi Kumar   | DOB: 02/03/2004 | Marks: 76.0
+
+$ printf '999\n' | ./nested
+Name: Ayush Raj | Reg No: 24E118A41
+
+All student records:
+Roll: 101 | Name: Ayush Raj    | DOB: 15/08/2005 | Marks: 88.5
+Roll: 102 | Name: Ravi Kumar   | DOB: 02/03/2004 | Marks: 76.0
+Roll: 103 | Name: Meena Das    | DOB: 27/11/2005 | Marks: 91.0
+Roll: 104 | Name: Sita Nayak   | DOB: 09/01/2004 | Marks: 67.5
+
+Enter roll number to search: Roll number 999 not found.

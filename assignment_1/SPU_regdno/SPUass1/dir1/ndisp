@@ -1,0 +1,19 @@
+#!/bin/bash
+if [ $# -ne 3 ]
+then
+    echo "Usage: ndisp n m filename"
+    exit 1
+fi
+n=$1
+m=$2
+file=$3
+if [ ! -f "$file" ]
+then
+    echo "File does not exist."
+    exit 1
+fi
+echo "First $n lines:"
+head -n "$n" "$file"
+echo
+echo "Last $m lines:"
+tail -n "$m" "$file"
